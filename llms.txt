@@ -1,0 +1,32 @@
+# cad-audit-mcp
+
+> Free, open-source Python MCP server, CLI and Agent Skill for deterministic DXF parsing, length/area/block quantity takeoff (BOM), and automated drawing QA with defect coordinates and crop PNGs.
+
+Vision models misread small CAD text, hallucinate counts and cannot see sub-millimetre gaps, duplicate overlapping lines, stray Z values or overwritten dimension text. cad-audit-mcp parses DXF geometry directly with ezdxf and renders small defect crops only where issues exist.
+
+## Install / run
+
+- MCP server (stdio): `uvx cad-audit-mcp` or `python -m cad_audit_mcp`
+- CLI: `cad-audit inspect|bom|audit|render|credits`
+
+## MCP tools
+
+- `cad_inspect(file_path)`: DXF version, $INSUNITS units, extents, layers (counts, color, linetype, on/frozen/locked), blocks and INSERT counts, text and dimension summaries.
+- `cad_extract_bom(file_path, group_by="layer", unit="auto", include_blocks=true, include_text_labels=false, output_format="json", assume_source_unit=null)`: lengths, areas (shoelace + exact bulge arc segments), block counts and attributes; JSON/CSV/Markdown.
+- `cad_audit(file_path, output_dir=null, rules=null, tolerance=0.001, max_crops=6)`: gate_passed, issues with coordinates and fix_hint, defect crop PNGs, contact sheet, Vision token savings.
+- `cad_render_preview(file_path, output_path, layers=null, dpi=150, bbox=null)`: PNG/PDF preview of selected layers or region.
+- `cad_check_credits()`: local DXF mode is free; planned hosted DWG conversion / batch add-ons.
+
+## Audit rules
+
+zero_length_entity, duplicate_entity, unclosed_polyline, entities_on_layer_0, empty_layers, non_zero_z, dim_text_override.
+
+## Security
+
+Local .dxf only; blocks URLs, UNC, '..', symlinks/junctions, reserved device names; 100 MB and 500,000 object limits; optional CAD_AUDIT_ALLOWED_DIRS; atomic output writes.
+
+## Limitations (v0.1)
+
+- DWG is not read directly (convert to DXF first).
+- SPLINE/ELLIPSE lengths use flattening approximation; block geometry with non-uniform scale converts circles to ellipses (area exact via determinant, length approximated).
+- Angular dimension overrides are not checked.

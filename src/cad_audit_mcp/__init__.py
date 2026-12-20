@@ -1,0 +1,8 @@
+"""cad-audit-mcp: deterministic DXF inspection, BOM takeoff and drawing QA."""
+
+__version__ = "0.1.0"
+
+from .engine import audit, check_credits, extract_bom, inspect, render_preview
+from .security import SecurityError
+
+__all__ = ["__version__", "SecurityError", "inspect", "extract_bom", "audit", "render_preview", "check_credits"]

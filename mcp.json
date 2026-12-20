@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "cad-audit": {
+      "command": "uvx",
+      "args": [
+        "cad-audit-mcp"
+      ],
+      "env": {
+        "CAD_AUDIT_ALLOWED_DIRS": "/absolute/path/to/drawings"
+      }
+    }
+  }
+}
