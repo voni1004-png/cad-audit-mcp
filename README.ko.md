@@ -1,5 +1,7 @@
 # cad-audit-mcp
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-voni1004-png-cad-audit-mcp-b09bb98e/badge.svg)](https://www.tensorblock.co/mcp/servers/github-voni1004-png-cad-audit-mcp-b09bb98e)
+
 **AI 에이전트가 CAD 도면을 이미지로 눈대중하지 않도록.**
 
 `cad-audit-mcp`는 AI 에이전트가 DXF 도면을 **결정론적으로 파싱**해 기하·레이어·블록·치수와 길이/면적/블록 물량(BOM)을 정확하게 추출하는 무료 오픈소스 **MCP 서버 + CLI + Agent Skill**입니다.
