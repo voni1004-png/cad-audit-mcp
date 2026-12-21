@@ -3,6 +3,12 @@ name: cad-audit
 description: Deterministically inspect DXF drawings, extract length/area/block quantity takeoffs (BOM), and audit drawing defects (duplicates, zero-length, unclosed polylines, layer-0 leaks, Z contamination, falsified dimension text) with cad-audit-mcp instead of guessing from images.
 ---
 
+## Install / run
+
+- MCP server (stdio), instant from GitHub: `uvx --from git+https://github.com/voni1004-png/cad-audit-mcp.git cad-audit-mcp`
+- CLI: `uvx --from git+https://github.com/voni1004-png/cad-audit-mcp.git cad-audit --help`
+- After PyPI release: `uvx cad-audit-mcp`
+
 # CAD-Audit Agent Skill
 
 Use `cad-audit-mcp` whenever you work with a `.dxf` drawing (architecture, civil, mechanical, interior, landscape) and need exact geometry facts or a pre-delivery quality check.

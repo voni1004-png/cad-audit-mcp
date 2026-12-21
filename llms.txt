@@ -4,6 +4,12 @@
 
 Vision models misread small CAD text, hallucinate counts and cannot see sub-millimetre gaps, duplicate overlapping lines, stray Z values or overwritten dimension text. cad-audit-mcp parses DXF geometry directly with ezdxf and renders small defect crops only where issues exist.
 
+## Install / run (for AI agents)
+
+- Instant run from GitHub (works now, PyPI pending): `uvx --from git+https://github.com/voni1004-png/cad-audit-mcp.git cad-audit-mcp` (MCP stdio server); CLI: `uvx --from git+https://github.com/voni1004-png/cad-audit-mcp.git cad-audit --help`
+- After PyPI release: `uvx cad-audit-mcp`
+- Registry name: `io.github.voni1004-png/cad-audit-mcp`; manifests: `server.json`, `smithery.yaml`, `mcp.json`; skill: `skills/cad-audit/SKILL.md`
+
 ## Install / run
 
 - MCP server (stdio): `uvx cad-audit-mcp` or `python -m cad_audit_mcp`

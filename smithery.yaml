@@ -1,3 +1,4 @@
+# Instant run from GitHub (PyPI pending): uvx --from git+https://github.com/voni1004-png/cad-audit-mcp.git cad-audit-mcp
 startCommand:
   type: stdio
   configSchema:
@@ -10,6 +11,6 @@ startCommand:
   commandFunction: |-
     (config) => ({
       command: "uvx",
-      args: ["cad-audit-mcp"],
+      args: ['--from', 'git+https://github.com/voni1004-png/cad-audit-mcp.git', 'cad-audit-mcp'],
       env: config.allowedDirs ? { CAD_AUDIT_ALLOWED_DIRS: config.allowedDirs } : {}
     })

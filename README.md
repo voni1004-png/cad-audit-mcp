@@ -9,6 +9,33 @@
 
 It also works as an automated **drawing QA gate** (`cad_audit`) that catches drafting defects that are hard to see: duplicate overlapping lines, zero-length entities, nearly closed polylines, geometry left on layer `0`, unused layers, `Z ≠ 0` contamination and dimension text overrides. Every issue comes with exact coordinates, a `fix_hint`, and a small defect crop PNG.
 
+## For AI Agents (Instant Run via GitHub)
+
+PyPI publication is pending, so run the server straight from GitHub (requires [`uv`](https://docs.astral.sh/uv/)):
+
+```bash
+# MCP server over stdio (works now, no PyPI needed)
+uvx --from git+https://github.com/voni1004-png/cad-audit-mcp.git cad-audit-mcp
+
+# CLI
+uvx --from git+https://github.com/voni1004-png/cad-audit-mcp.git cad-audit --help
+```
+
+MCP client config (Cursor / Claude Desktop / Claude Code):
+
+```json
+{
+  "mcpServers": {
+    "cad-audit": {
+      "command": "uvx",
+      "args": ["--from", "git+https://github.com/voni1004-png/cad-audit-mcp.git", "cad-audit-mcp"]
+    }
+  }
+}
+```
+
+After the PyPI release: `uvx cad-audit-mcp`. Machine-readable metadata: [`llms.txt`](llms.txt), [`server.json`](server.json) (registry name `io.github.voni1004-png/cad-audit-mcp`), [`smithery.yaml`](smithery.yaml), [`mcp.json`](mcp.json), Agent Skill [`skills/cad-audit/SKILL.md`](skills/cad-audit/SKILL.md).
+
 ## Features
 
 - Deterministic DXF parsing (R12 – R2018+, ASCII and binary) with [ezdxf](https://ezdxf.readthedocs.io/).

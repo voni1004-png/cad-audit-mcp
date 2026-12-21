@@ -3,6 +3,17 @@
     "cad-audit": {
       "command": "uvx",
       "args": [
+        "--from",
+        "git+https://github.com/voni1004-png/cad-audit-mcp.git",
+        "cad-audit-mcp"
+      ],
+      "env": {
+        "CAD_AUDIT_ALLOWED_DIRS": "/absolute/path/to/drawings"
+      }
+    },
+    "cad-audit-pypi": {
+      "command": "uvx",
+      "args": [
         "cad-audit-mcp"
       ],
       "env": {
