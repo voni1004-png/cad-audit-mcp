@@ -28,7 +28,8 @@ async def _run_e2e(tmp_path: Path) -> None:
         async with ClientSession(read_stream, write_stream) as session:
             await session.initialize()
             tools = {t.name for t in (await session.list_tools()).tools}
-            assert tools == {"cad_inspect", "cad_extract_bom", "cad_audit", "cad_render_preview", "cad_check_credits"}
+            assert tools == {"cad_inspect", "cad_extract_bom", "cad_audit", "cad_render_preview", "cad_check_credits",
+                       "dxf_auto_fix", "dxf_to_boq_xlsx", "dxf_qa_report_html"}
 
             ins = _parse(await session.call_tool("cad_inspect", {"file_path": str(clean)}))
             assert ins["ok"] is True and ins["units"]["name"] == "m"

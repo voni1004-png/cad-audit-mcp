@@ -11,7 +11,7 @@ on:
       ref:
         description: "Git ref (tag or branch) to build and publish"
         required: false
-        default: "v0.1.0"
+        default: "v0.2.0"
 
 permissions:
   contents: read

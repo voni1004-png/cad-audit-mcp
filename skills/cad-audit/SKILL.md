@@ -1,6 +1,6 @@
 ---
 name: cad-audit
-description: Deterministically inspect DXF drawings, extract length/area/block quantity takeoffs (BOM), and audit drawing defects (duplicates, zero-length, unclosed polylines, layer-0 leaks, Z contamination, falsified dimension text) with cad-audit-mcp instead of guessing from images.
+description: Deterministically inspect DXF drawings, extract length/area/block quantity takeoffs (BOM), audit drawing defects (duplicates, zero-length, unclosed polylines, layer-0 leaks, Z contamination, falsified dimension text), clean a copy to *_clean.dxf, export an Excel quantity sheet with formulas, and write an HTML QA report with cad-audit-mcp instead of guessing from images.
 ---
 
 ## Install / run
@@ -39,7 +39,13 @@ Use `cad-audit-mcp` whenever you work with a `.dxf` drawing (architecture, civil
    - `gate_passed=false` if any `error` or `warning` exists; `info` issues do not fail the gate.
    - Each issue has `rule`, `severity`, `handle`, `layer`, `location` [x, y], `message`, `fix_hint`, and optionally `crop`.
    - For visual confirmation look only at `contact_sheet` (one image with all defect crops) or individual `defect_crops`; do not re-render the whole drawing for measurement.
-4. **Preview (optional)** — `cad_render_preview(file_path, output_path, layers=[...], bbox=[xmin, ymin, xmax, ymax], dpi=150)` for human presentation only. Never measure from a preview image.
+4. **Clean a copy (v0.2)** — `dxf_auto_fix(file_path, dry_run=true)` first, show the planned `changes`, then call again with `dry_run=false` to write `<name>_clean.dxf`.
+   - Removes zero-length entities and exactly overlapping duplicates of the same type; moves modelspace entities on layer `0` to `layer0_target` (default `LAYER0_MOVED`). Block-definition geometry on layer `0` is left alone.
+   - The source is never modified. Check `verification.passed`, `summary`, and `issues_after` (remaining issues such as unclosed polylines, non-zero Z and dimension overrides need a human decision).
+   - When identical geometry lies on different layers, duplicates within each layer are removed and one copy per layer is kept (listed in `skipped_cross_layer_duplicates`) unless `remove_cross_layer_duplicates=true`.
+5. **Excel quantity sheet (v0.2)** — `dxf_to_boq_xlsx(file_path, unit="auto"|..., assume_source_unit=null, include_blocks=true)`. Prefer the cleaned copy so duplicates are not double-counted. Sheets: 요약, 레이어별, 레이어x유형 (enter unit prices in the yellow 단가 column), 블록별, 상세내역. The JSON result repeats the per-layer values so you can report them without opening the file.
+6. **HTML QA report (v0.2)** — `dxf_qa_report_html(file_path, language="ko"|"en", compare_with=null)`. Self-contained (images embedded). On a cleaned drawing pass `compare_with=<original>.dxf` for a before/after table.
+7. **Preview (optional)** — `cad_render_preview(file_path, output_path, layers=[...], bbox=[xmin, ymin, xmax, ymax], dpi=150)` for human presentation only. Never measure from a preview image.
 
 ## Rules and default severity
 
@@ -52,6 +58,8 @@ Use `cad-audit-mcp` whenever you work with a `.dxf` drawing (architecture, civil
 | `empty_layers` | info | Layer not used by any entity |
 | `non_zero_z` | warning | 2D entity with Z ≠ 0 |
 | `dim_text_override` | error | Dimension text overridden with a value different from the measurement (hard-coded equal value / blank / non-numeric = info) |
+
+All tool results carry `schema_version` and `next_step`; failures carry `ok=false`, `error.code`, `error_code` and `next_step`. Output files never overwrite the source; existing default outputs get a numbered suffix unless `overwrite=true`.
 
 ## Reporting
 

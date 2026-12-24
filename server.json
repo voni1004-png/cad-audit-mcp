@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.voni1004-png/cad-audit-mcp",
   "title": "CAD-Audit MCP",
-  "description": "Deterministic DXF inspection, length/area/block BOM takeoff, and drawing QA audit with defect coordinates and crop PNGs.",
-  "version": "0.1.0",
+  "description": "DXF inspection, BOM takeoff, drawing QA, auto-fix to *_clean.dxf, Excel quantity sheets and HTML QA reports.",
+  "version": "0.2.0",
   "websiteUrl": "https://github.com/voni1004-png/cad-audit-mcp",
   "repository": {
     "url": "https://github.com/voni1004-png/cad-audit-mcp",
@@ -14,7 +14,7 @@
       "registryType": "pypi",
       "registryBaseUrl": "https://pypi.org",
       "identifier": "cad-audit-mcp",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "runtimeHint": "uvx",
       "transport": {
         "type": "stdio"

@@ -1,0 +1,72 @@
+{
+  "synthetic": true,
+  "before": {
+    "file": "site_plan_raw.dxf",
+    "gate_passed": false,
+    "issues": {
+      "issues_total": 9,
+      "by_severity": {
+        "error": 3,
+        "warning": 6,
+        "info": 0
+      },
+      "by_rule": {
+        "duplicate_entity": 2,
+        "entities_on_layer_0": 2,
+        "non_zero_z": 1,
+        "unclosed_polyline": 1,
+        "zero_length_entity": 3
+      }
+    },
+    "boq_total_length_m": 640.67212,
+    "modelspace_entities": 26
+  },
+  "auto_fix": {
+    "removed_zero_length": 3,
+    "removed_duplicates": 2,
+    "moved_from_layer_0": 2,
+    "cross_layer_duplicate_groups_skipped": 0,
+    "entities_removed_total": 5
+  },
+  "verification": {
+    "passed": true,
+    "checks": {
+      "reopened_ok": true,
+      "entity_count_matches": true,
+      "no_zero_length_left": true,
+      "reaudit_ok": true,
+      "no_same_layer_duplicates_left": true,
+      "layer_0_cleared": true,
+      "source_unchanged": true
+    }
+  },
+  "after": {
+    "file": "site_plan_raw_clean.dxf",
+    "gate_passed": false,
+    "issues": {
+      "issues_total": 2,
+      "by_severity": {
+        "error": 0,
+        "warning": 2,
+        "info": 0
+      },
+      "by_rule": {
+        "non_zero_z": 1,
+        "unclosed_polyline": 1
+      }
+    },
+    "boq_total_length_m": 591.588934,
+    "modelspace_entities": 21
+  },
+  "outputs": [
+    "after.png",
+    "before.png",
+    "before_after.png",
+    "site_plan_raw.dxf",
+    "site_plan_raw_boq.xlsx",
+    "site_plan_raw_clean.dxf",
+    "site_plan_raw_clean_boq.xlsx",
+    "site_plan_raw_clean_qa_report.html",
+    "site_plan_raw_qa_report.html"
+  ]
+}

@@ -6,6 +6,16 @@
 
 또한 **도면 품질 게이트**(`cad_audit`)로서 중복선, 제로 길이 객체, 미세하게 닫히지 않은 폴리라인, `0` 레이어에 방치된 객체, 빈 레이어, `Z ≠ 0` 3D 오염, 치수 문자 수동 변조를 찾아내고, 각 결함마다 정확한 좌표·`fix_hint`·저해상도 결함 크롭 PNG를 제공합니다.
 
+## v0.2.0 새 기능: 검사에서 산출물까지
+
+- `dxf_auto_fix`: 길이 0 객체·중복 객체를 지우고 모델 공간의 0 레이어 객체를 옮겨 `<이름>_clean.dxf` 사본을 만듭니다. 원본은 절대 바꾸지 않습니다.
+- `dxf_to_boq_xlsx`: 레이어별·레이어×유형별·블록별 길이·면적·개수를 수식이 들어간 엑셀 산출근거표로 저장합니다.
+- `dxf_qa_report_html`: 결함 확대 이미지가 포함된 자체 완결형 HTML 검수 보고서를 만듭니다.
+
+![정리 전후 비교(합성 데모)](docs/demo/before_after.png)
+
+개발자가 아니어도 쓸 수 있는 설치 방법: [docs/INSTALL.ko.md](docs/INSTALL.ko.md)
+
 ## 주요 기능
 
 - ezdxf 기반 결정론적 DXF 파싱(R12 ~ R2018+, ASCII/Binary).
@@ -30,6 +40,9 @@ pip install cad-audit-mcp   # 또는 uvx cad-audit-mcp
 | `cad_audit` | 품질 게이트: `gate_passed`, 결함 좌표, 수정 힌트, 결함 크롭 |
 | `cad_render_preview` | 레이어/영역 지정 PNG·PDF 미리보기 |
 | `cad_check_credits` | 로컬 무료 모드 안내 |
+| `dxf_auto_fix` | 정리된 `*_clean.dxf` 사본 생성(검증 결과 포함) |
+| `dxf_to_boq_xlsx` | 수식 포함 엑셀 산출근거표 |
+| `dxf_qa_report_html` | 결함 크롭 포함 HTML 검수 보고서 |
 
 ## CLI
 
@@ -39,6 +52,9 @@ cad-audit bom plan.dxf --group-by layer --unit m --format markdown
 cad-audit audit plan.dxf --output-dir ./audit_out   # 통과 0, 실패/오류 1
 cad-audit render plan.dxf preview.png --layers WALL,DOOR
 cad-audit credits
+cad-audit fix plan.dxf                 # plan_clean.dxf 생성
+cad-audit boq-xlsx plan_clean.dxf --unit m
+cad-audit qa-report plan_clean.dxf --compare-with plan.dxf
 ```
 
 ## 보안
@@ -51,7 +67,9 @@ cad-audit credits
 
 - DWG는 직접 읽지 않습니다(DXF로 변환 후 사용).
 - 스플라인/타원 길이는 근사값입니다.
-- 각도 치수의 문자 덮어쓰기는 v0.1에서 검사하지 않습니다.
+- 각도 치수의 문자 덮어쓰기는 검사하지 않습니다.
+- `dxf_auto_fix`는 같은 종류의 객체가 완전히 겹친 중복만 지웁니다. 일부만 겹친 선은 합치지 않고, 닫히지 않은 폴리선·Z≠0·치수 문자 수정은 자동으로 고치지 않습니다. 같은 도형이 서로 다른 레이어에 있으면 레이어마다 한 개씩 남기고 각 레이어 안의 중복만 지웁니다(`remove_cross_layer_duplicates=true`이면 레이어와 상관없이 한 개만 남깁니다).
+- 모델 공간의 `0` 레이어 객체는 기본적으로 `LAYER0_MOVED` 레이어로 옮깁니다(블록 정의 안의 0 레이어 객체는 CAD 규칙상 정상이므로 그대로 둡니다).
 
 ## 라이선스
 

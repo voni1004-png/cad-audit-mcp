@@ -1,6 +1,6 @@
 # cad-audit-mcp
 
-> Free, open-source Python MCP server, CLI and Agent Skill for deterministic DXF parsing, length/area/block quantity takeoff (BOM), and automated drawing QA with defect coordinates and crop PNGs.
+> Free, open-source Python MCP server, CLI and Agent Skill for deterministic DXF parsing, length/area/block quantity takeoff (BOM), automated drawing QA with defect coordinates and crop PNGs, plus v0.2 deliverables: cleaned *_clean.dxf copies, Excel quantity sheets (산출근거표) with formulas, and self-contained HTML QA reports.
 
 Vision models misread small CAD text, hallucinate counts and cannot see sub-millimetre gaps, duplicate overlapping lines, stray Z values or overwritten dimension text. cad-audit-mcp parses DXF geometry directly with ezdxf and renders small defect crops only where issues exist.
 
@@ -10,10 +10,9 @@ Vision models misread small CAD text, hallucinate counts and cannot see sub-mill
 - After PyPI release: `uvx cad-audit-mcp`
 - Registry name: `io.github.voni1004-png/cad-audit-mcp`; manifests: `server.json`, `smithery.yaml`, `mcp.json`; skill: `skills/cad-audit/SKILL.md`
 
-## Install / run
+## CLI commands
 
-- MCP server (stdio): `uvx cad-audit-mcp` or `python -m cad_audit_mcp`
-- CLI: `cad-audit inspect|bom|audit|render|credits`
+- CLI: `cad-audit inspect|bom|audit|render|credits|fix|boq-xlsx|qa-report`
 
 ## MCP tools
 
@@ -22,6 +21,15 @@ Vision models misread small CAD text, hallucinate counts and cannot see sub-mill
 - `cad_audit(file_path, output_dir=null, rules=null, tolerance=0.001, max_crops=6)`: gate_passed, issues with coordinates and fix_hint, defect crop PNGs, contact sheet, Vision token savings.
 - `cad_render_preview(file_path, output_path, layers=null, dpi=150, bbox=null)`: PNG/PDF preview of selected layers or region.
 - `cad_check_credits()`: local DXF mode is free; planned hosted DWG conversion / batch add-ons.
+- `dxf_auto_fix(file_path, output_path=null, output_dir=null, actions=null, tolerance=0.001, layer0_target="LAYER0_MOVED", remove_cross_layer_duplicates=false, dry_run=false, overwrite=false)`: writes `<name>_clean.dxf` with zero-length entities and exact same-type duplicates removed and modelspace layer-0 entities moved; source never modified; re-opens and re-audits the result (`verification.passed`). CLI: `cad-audit fix`.
+- `dxf_to_boq_xlsx(file_path, output_path=null, output_dir=null, unit="auto", assume_source_unit=null, include_blocks=true, title=null, overwrite=false)`: writes `<name>_boq.xlsx` with sheets 요약, 레이어별, 레이어x유형 (quantity x unit price = amount), 블록별, 상세내역; aggregates are SUMPRODUCT formulas over detail rows. CLI: `cad-audit boq-xlsx`.
+- `dxf_qa_report_html(file_path, output_path=null, output_dir=null, tolerance=0.001, max_crops=12, unit="auto", assume_source_unit=null, language="ko", title=null, compare_with=null, overwrite=false)`: self-contained HTML report (gate, issues, embedded defect crops, overview, quantities, blocks); `compare_with` adds before/after comparison. CLI: `cad-audit qa-report`.
+
+All results include `schema_version` and `next_step`; errors include `error_code`. Default outputs never overwrite existing files (numbered suffix) and never overwrite the source.
+
+Recommended workflow: cad_audit -> dxf_auto_fix (dry_run first) -> dxf_to_boq_xlsx on the clean copy -> dxf_qa_report_html with compare_with=original.
+
+Human install guide (Korean): `docs/INSTALL.ko.md`. Demo: `docs/demo/`.
 
 ## Audit rules
 
@@ -31,8 +39,9 @@ zero_length_entity, duplicate_entity, unclosed_polyline, entities_on_layer_0, em
 
 Local .dxf only; blocks URLs, UNC, '..', symlinks/junctions, reserved device names; 100 MB and 500,000 object limits; optional CAD_AUDIT_ALLOWED_DIRS; atomic output writes.
 
-## Limitations (v0.1)
+## Limitations
 
 - DWG is not read directly (convert to DXF first).
 - SPLINE/ELLIPSE lengths use flattening approximation; block geometry with non-uniform scale converts circles to ellipses (area exact via determinant, length approximated).
 - Angular dimension overrides are not checked.
+- dxf_auto_fix only removes exactly overlapping duplicates of the same type; it does not merge partial overlaps, close polylines, flatten Z or fix dimension text. Across different layers one copy per layer is kept unless remove_cross_layer_duplicates=true.
