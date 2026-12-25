@@ -1,5 +1,16 @@
 # cad-audit-mcp
 
+## v0.3.0: 근거 이미지가 있는 신뢰 측정 (기본 MCP 도구)
+
+기본 MCP 도구는 7개입니다: `cad_inspect_source`, `cad_audit_integrity`, `cad_propose_takeoff_map`, `cad_measure_qto`, `cad_render_proof_overlay`, `cad_auto_clean`, `cad_export_boq_report`.
+
+모든 v0.3 결과에는 `status`(ok, warning, needs_confirmation, error)가 있고, `ok`는 status가 ok일 때만 true입니다. 단위 미설정, 확인 없이 중복선 포함, Z값 미지정 상태에서는 확정 수량 대신 `provisional_items`만 돌려줍니다.
+
+DWG는 사용자 PC에 설치된 변환기(ODA File Converter 우선, LibreDWG dwg2dxf 보조)로 변환합니다. LibreDWG 결과에는 신뢰도 경고가 붙고, 변환기가 없으면 `DWG_CONVERTER_NOT_FOUND` 오류와 다음 단계를 돌려줍니다. 변환기는 동봉하지 않습니다.
+
+v0.2 도구는 CLI와 Python API에 남아 있고, MCP에서는 `CAD_AUDIT_TOOLSET=legacy` 또는 `all`로 노출합니다.
+
+
 **AI 에이전트가 CAD 도면을 이미지로 눈대중하지 않도록.**
 
 `cad-audit-mcp`는 AI 에이전트가 DXF 도면을 **결정론적으로 파싱**해 기하·레이어·블록·치수와 길이/면적/블록 물량(BOM)을 정확하게 추출하는 무료 오픈소스 **MCP 서버 + CLI + Agent Skill**입니다.

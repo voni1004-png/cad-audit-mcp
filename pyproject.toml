@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "cad-audit-mcp"
-version = "0.2.0"
+version = "0.3.0"
 description = "Deterministic DXF MCP server, CLI and Agent Skill: inspect layers/blocks/dimensions, extract length/area/block BOM quantities, and audit drawing defects with coordinates and defect crop PNGs."
 readme = "README.md"
 license = { text = "MIT" }

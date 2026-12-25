@@ -7,6 +7,7 @@ not just output sizes.
 
 from __future__ import annotations
 
+import os
 import asyncio
 import base64
 import hashlib
@@ -535,7 +536,7 @@ def test_mcp_new_tools_e2e(tmp_path: Path):
         return json.loads(result.content[0].text)
 
     async def run():
-        params = StdioServerParameters(command=sys.executable, args=["-m", "cad_audit_mcp"])
+        params = StdioServerParameters(command=sys.executable, args=["-m", "cad_audit_mcp"], env={**os.environ, "CAD_AUDIT_TOOLSET": "legacy"})
         async with stdio_client(params) as (r, w):
             async with ClientSession(r, w) as s:
                 await s.initialize()

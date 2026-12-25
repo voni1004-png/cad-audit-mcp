@@ -1,4 +1,27 @@
 <!-- mcp-name: io.github.voni1004-png/cad-audit-mcp -->
+
+## v0.3.0: trustworthy measurement with proof images (default MCP tools)
+
+The default MCP toolset is now 7 workflow tools for agents that measure drawings and produce quantity takeoffs:
+
+1. `cad_inspect_source(file_path, converter=null)` - DXF/DWG format (content sniff), DWG version, units and unit suspicions, layers, blocks, entity types, proxy/unsupported ratio, paperspace count, installed DWG converters.
+2. `cad_audit_integrity(file_path, output_dir=null, tolerance=0.001, max_crops=6, converter=null)` - defect audit with crop images plus source integrity and conversion notes.
+3. `cad_propose_takeoff_map(file_path, converter=null, roi_bbox=null)` - per-layer/per-block statistics and a draft mapping.
+4. `cad_measure_qto(file_path, mapping=null, mapping_path=null, unit="auto", assume_source_unit=null, exclude_duplicates=true, accept_duplicates=false, duplicate_scope="within_item", tolerance=0.001, z_mode=null, roi_bbox=null, proof=true, output_dir=null, converter=null)` - length/area/count from a confirmed mapping, exact duplicates excluded by default, proof image by default, returns `takeoff_id`.
+5. `cad_render_proof_overlay(takeoff_id, output_dir=null, items=null, roi_bbox=null, dpi=130)` - measured objects colored by item, legend, scale bar, warning banner.
+6. `cad_auto_clean(file_path, ...)` - cleaned DXF copy plus change-log JSON; the source is never modified.
+7. `cad_export_boq_report(takeoff_id, output_dir=null, title=null, language="ko", overwrite=false, allow_unconfirmed=false)` - Excel (SUMIF totals, embedded proof images) and self-contained HTML report.
+
+Status contract: every v0.3 result has `status` = `ok` | `warning` | `needs_confirmation` | `error`, and `ok` is true only when `status` is `ok`. When confirmation is needed (unitless drawing, duplicates kept without `accept_duplicates`, non-zero Z without `z_mode`), final numbers are returned only as `provisional_items`.
+
+DWG: converted with a converter already installed by the user (ODA File Converter preferred, LibreDWG `dwg2dxf` fallback). LibreDWG results carry `LIBREDWG_LOW_CONFIDENCE`. If no converter is installed the tool returns `DWG_CONVERTER_NOT_FOUND` with a next step. Converters are not bundled. ODA File Converter is licensed by ODA for non-commercial use by non-members.
+
+Compatibility: the v0.2 tools remain available in the CLI and Python API. For MCP, set `CAD_AUDIT_TOOLSET=legacy` (old 8 tools) or `CAD_AUDIT_TOOLSET=all` (15 tools). Default is `v3`.
+
+CLI: `cad-audit inspect-source | audit-integrity | propose-map | measure --mapping map.json | proof <takeoff_id> | clean | boq-report <takeoff_id>`.
+
+Benchmark (synthetic drawings): `docs/benchmark/`.
+
 # cad-audit-mcp
 
 [![CAD-Audit MCP on Glama](https://glama.ai/mcp/servers/voni1004-png/cad-audit-mcp/badges/score.svg)](https://glama.ai/mcp/servers/voni1004-png/cad-audit-mcp)
@@ -147,3 +170,11 @@ Not a programmer? See the Korean guide: [docs/INSTALL.ko.md](docs/INSTALL.ko.md)
 ## License
 
 MIT
+
+### v0.3 known limits
+
+- DWG conversion depends on a converter the user installed. LibreDWG was tested here; ODA File Converter was not installed, so only its detection and single-file staging were tested with a stub.
+- `z_mode=project_2d` projects LINE and 3D polylines; tilted arcs/circles/splines keep their 3D length.
+- Dynamic blocks stored as anonymous `*U` blocks are warned about, not resolved to their original names.
+- Partial collinear overlaps are reported, not merged. With `overlap=allow` and `duplicate_scope=within_item`, duplicates whose owner-item sets differ are kept.
+- Unit suspicion checks are heuristics (extents size, dimension text ratio).

@@ -1,0 +1,121 @@
+{
+  "rows": [
+    {
+      "drawing": "A",
+      "item": "fence length (m)",
+      "truth": 52,
+      "naive": 84.0,
+      "reasonable_ezdxf": 84.0,
+      "ours": 52.0,
+      "ours_status": "warning",
+      "naive_error_pct": 61.54,
+      "reasonable_error_pct": 61.54,
+      "ours_error_pct": 0.0
+    },
+    {
+      "drawing": "A",
+      "item": "curb length (m)",
+      "truth": 18.8496,
+      "naive": 12.0,
+      "reasonable_ezdxf": 18.8517,
+      "ours": 18.849556,
+      "ours_status": "warning",
+      "naive_error_pct": -36.34,
+      "reasonable_error_pct": 0.01,
+      "ours_error_pct": -0.0
+    },
+    {
+      "drawing": "A",
+      "item": "paving area (m^2)",
+      "truth": 60,
+      "naive": 68.0,
+      "reasonable_ezdxf": null,
+      "ours": 60.0,
+      "ours_status": "warning",
+      "naive_error_pct": 13.33,
+      "reasonable_error_pct": null,
+      "ours_error_pct": 0.0
+    },
+    {
+      "drawing": "A",
+      "item": "tree count",
+      "truth": 4,
+      "naive": 4,
+      "reasonable_ezdxf": null,
+      "ours": 4,
+      "ours_status": "warning",
+      "naive_error_pct": 0.0,
+      "reasonable_error_pct": null,
+      "ours_error_pct": 0.0
+    },
+    {
+      "drawing": "B",
+      "item": "pipe length (m, drawn in mm)",
+      "truth": 8.0,
+      "naive": 13000.0,
+      "reasonable_ezdxf": 13000.0,
+      "ours": 8.0,
+      "ours_status": "before unit confirmed: needs_confirmation; after: ok",
+      "naive_error_pct": 162400.0,
+      "reasonable_error_pct": 162400.0,
+      "ours_error_pct": 0.0
+    },
+    {
+      "drawing": "B",
+      "item": "valve count (nested blocks)",
+      "truth": 6,
+      "naive": 0,
+      "reasonable_ezdxf": null,
+      "ours": 6,
+      "ours_status": "ok",
+      "naive_error_pct": -100.0,
+      "reasonable_error_pct": null,
+      "ours_error_pct": 0.0
+    },
+    {
+      "drawing": "C",
+      "item": "edge summed plan length incl. 4 m overlap (m)",
+      "truth": 23.0,
+      "naive": 24.4031,
+      "reasonable_ezdxf": 24.4031,
+      "ours": 23.0,
+      "ours_status": "needs_confirmation (NON_ZERO_Z); warnings: PARTIAL_OVERLAP",
+      "naive_error_pct": 6.1,
+      "reasonable_error_pct": 6.1,
+      "ours_error_pct": 0.0
+    }
+  ],
+  "traps": [
+    {
+      "trap": "B: unitless drawing measured without confirmed unit",
+      "status": "needs_confirmation",
+      "stopped": true
+    },
+    {
+      "trap": "C: non-zero Z without z_mode",
+      "status": "needs_confirmation",
+      "stopped": true
+    },
+    {
+      "trap": "A: duplicates kept without acceptance",
+      "status": "needs_confirmation",
+      "stopped": true
+    },
+    {
+      "trap": "DWG with no converter installed",
+      "status": "error",
+      "error_code": "DWG_CONVERTER_NOT_FOUND",
+      "stopped": true
+    }
+  ],
+  "report": {
+    "xlsx_path": "docs/benchmark/report/site_a_takeoff_4ff5255fd22a8b4c.xlsx",
+    "html_path": "docs/benchmark/report/site_a_takeoff_4ff5255fd22a8b4c.html",
+    "status": "warning"
+  },
+  "notes": [
+    "Synthetic drawings only.",
+    "Vision-LLM reading was not benchmarked in this run.",
+    "Drawing C: the union length would be 19. The tool does not merge partial overlaps; it warns PARTIAL_OVERLAP and asks about Z instead of returning ok."
+  ]
+}

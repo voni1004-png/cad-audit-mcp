@@ -23,6 +23,7 @@ async def _run_e2e(tmp_path: Path) -> None:
     broken = build_broken_plan(tmp_path / "broken_plan.dxf")
     env = dict(os.environ)
     env["CAD_AUDIT_ALLOWED_DIRS"] = str(tmp_path)
+    env["CAD_AUDIT_TOOLSET"] = "legacy"
     params = StdioServerParameters(command=sys.executable, args=["-m", "cad_audit_mcp.server"], env=env)
     async with stdio_client(params) as (read_stream, write_stream):
         async with ClientSession(read_stream, write_stream) as session:

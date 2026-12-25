@@ -3,7 +3,7 @@
   "name": "io.github.voni1004-png/cad-audit-mcp",
   "title": "CAD-Audit MCP",
   "description": "DXF inspection, BOM takeoff, drawing QA, auto-fix to *_clean.dxf, Excel quantity sheets and HTML QA reports.",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "websiteUrl": "https://github.com/voni1004-png/cad-audit-mcp",
   "repository": {
     "url": "https://github.com/voni1004-png/cad-audit-mcp",
@@ -14,7 +14,7 @@
       "registryType": "pypi",
       "registryBaseUrl": "https://pypi.org",
       "identifier": "cad-audit-mcp",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "runtimeHint": "uvx",
       "transport": {
         "type": "stdio"
